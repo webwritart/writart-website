@@ -541,6 +541,7 @@ def classroom():
     workshop_name_thumbnail_dict = {}
     ws_thumbnail_base_url = "../static/images/courses/"
     workshop_list = db.session.query(Workshop).order_by(Workshop.id).all()
+    workshop_list.reverse()
     for workshop in workshop_list:
         uuid = workshop.uuid
         name = workshop.name
