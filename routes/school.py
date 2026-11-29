@@ -545,7 +545,7 @@ def classroom():
         uuid = workshop.uuid
         name = workshop.name
         try:
-            category = workshop.details.category
+            category = workshop.category
             if category != 'Q&A':
                 thumbnail = f'{ws_thumbnail_base_url}{uuid}/thumbnail.jpg'
                 workshop_name_thumbnail_dict[name] = {'name':name,
