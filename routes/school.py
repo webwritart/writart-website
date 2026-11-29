@@ -554,7 +554,7 @@ def classroom():
         except Exception as e:
             p(e)
     workshop_count = len(workshop_name_thumbnail_dict)
-    workshop_name_thumbnail_dict = dict(reversed(workshop_name_thumbnail_dict.items()))
+    
 
 
 
