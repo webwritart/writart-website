@@ -175,7 +175,6 @@
         {% if workshop_count > 0 %}
             {% for ws in ws_thumbnail_dict %}
                 <a href="{{url_for('school.course', ws_uuid=ws_thumbnail_dict[ws].uuid)}}"><img src="{{ ws_thumbnail_dict[ws].thumbnail_url}}"></a>
-                <p>{{ws_thumbnail_dict}}</p>
             {% endfor %}
         {% endif %}
         </div>
