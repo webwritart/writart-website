@@ -540,10 +540,8 @@ def classroom():
 # ---------------------------------------- Course/Workshop Thumbnails --------------------------------------------- #
     workshop_name_thumbnail_dict = {}
     ws_thumbnail_base_url = "../static/images/courses/"
-    workshop_list = db.session.query(Workshop).all()
+    workshop_list = db.session.query(Workshop).order_by(Workshop.id).all()
     for workshop in workshop_list:
-        body = f"Workshop list = {workshop_list}"
-        send_email_school('Workshop list', ['shwetabhartist@gmail.com'], body, '', '')
         uuid = workshop.uuid
         name = workshop.name
         try:
