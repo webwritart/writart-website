@@ -654,7 +654,7 @@ def course():
             enrolment_alert = db.session.query(Tools).filter_by(keyword='show_next_month_enrolment_alert').scalar().data
             course = db.session.query(Workshop).filter_by(uuid=ws_uuid).scalar()
             course_month_list = course.months
-            category = course.details.category
+            category = course.category
             course_topic = course.topic
             non_enrolment_msg = ""
             non_enrolment_msg_submissions = ""
