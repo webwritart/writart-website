@@ -820,6 +820,8 @@ def course():
             submitted_assignments_list = []
             all_submitted_pending_assignments_dict = {}
             current_course_all_assignments_dir = f"static/files/courses/{ws_uuid}/assignment-submissions/"
+            if not os.path.exists(folder):
+                os.makedirs(folder)
             student_uuid = current_user.uuid
             dir_path = Path(current_course_all_assignments_dir)
             all_submitted_assignments = [str(f) for f in dir_path.iterdir() if f.is_file()]
