@@ -887,7 +887,11 @@ def upload_images_videos():
                     youtube_video_shot_id=shot_id
                 )
                 db.session.add(entry)
+            try:
                 db.session.commit()
+            except Exception as e:
+                print(e)
+                db.session.rollback()
             total_shots = 0
             shots_done = 0
             total_scenes = 0

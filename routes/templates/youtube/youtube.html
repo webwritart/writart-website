@@ -29,7 +29,7 @@
         align-items: center;
         justify-content: center;
         min-height: 90vh;
-        background: rgb(170, 181, 132);
+        background: rgb(89, 89, 89);
     }
     #main-section {
         display: flex;
@@ -782,6 +782,35 @@
         margin: 0%;
     }
     /* ------------------------------------------ UPLOAD IMAGES -------------------------------------------------- */
+    #upload-images-form-top-btn-bar {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        width: 100%;
+        margin-bottom: 2%;
+        background: rgb(60, 60, 60);
+        padding: 1%;
+        border-radius: 1.5rem;
+        border: 2px solid red;
+        box-shadow: 0px 0px 10px 3px rgba(255, 0, 0, 0.663), inset 4px -3px 5px rgb(0, 0, 0);
+    }
+    #upload-images-form-top-btn-bar select, #upload-images-form-top-btn-bar button {
+        width: 25% !important;
+        border: none !important;
+        border-bottom: 1px solid red !important;
+        padding: 0% !important;
+        background: black !important;
+        line-height: 1 !important;
+        color: rgba(255, 255, 255, 0.535) !important;
+        border-radius: 1.5rem !important;
+        margin: 0% !important;
+        box-shadow: 4px -2px 3px rgba(0, 0, 0, 0.5) !important;
+        transition: all .2s ease-in-out !important;
+    }
+    #upload-images-form-top-btn-bar button:hover, #upload-images-form-top-btn-bar select:hover {
+        color: rgba(209, 16, 16, 0.627) !important;
+        font-weight: 400 !important;
+    }
     #upload-images-form-top-bar {
         display: flex;
         flex-direction: row;
@@ -797,8 +826,8 @@
     }
     #upload-images-form-top-bar-text-column-left p {
         font-size: .9rem;
-        font-weight: 600;
-        color: rgba(0, 0, 0, 0.4);
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.397);
         line-height: 1;
     }
     #upload-images-form-top-bar-text-column-right {
@@ -810,8 +839,8 @@
     }
     #upload-images-form-top-bar-text-column-right p {
         font-size: .9rem;
-        font-weight: 600;
-        color: rgba(0, 0, 0, 0.4);
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.397);
         line-height: 1;
     }
     .upload-images-form-top-bar-text {
@@ -829,8 +858,9 @@
         width: 80%;
         justify-content: center;
         align-items: center;
-        background: rgb(244, 244, 203);
+        background: rgba(0, 0, 0, 0.562);
         border-radius: 2rem;
+        border: 2px solid red;
     }
     #upload-video-section {
         display: none;
@@ -863,10 +893,14 @@
     }
    
     .upload-form {
-        background: rgb(244, 244, 203);
+        background: rgba(0, 0, 0, 0.77);
         width: 50%;
         padding: 3% 5%;
         border-radius: 2rem;
+    }
+    #upload-images-header {
+        color: rgba(255, 255, 255, 0.714);
+        font-weight: 400;
     }
     #upload-images-scene-shot-container {
         display: flex;
@@ -881,9 +915,10 @@
     }
     #upload-images-storyboard-sketch {
         background: white;
-        border: 2px solid rgb(168, 179, 127);
+        border: 2px solid rgb(149, 44, 16);
         max-height: 30vh;
         width: auto;
+        box-shadow: 0px 0px 6px 4px rgba(255, 0, 0, 0.3);
     }
     .upload-form textarea {
         border-radius: 1.5rem;
@@ -921,14 +956,14 @@
     }
     .upload-button {
         width: 100%;
-        background: rgb(168, 108, 12);
+        background:  linear-gradient(#9b0b1c, #2e0303);
         border-radius: 1.5rem;
-        border: none;
+        border: 2px solid rgb(255, 42, 0);
         color: white;
         padding: 1%;
     }
     #upload-images-btn:hover {
-        background: rgb(132, 73, 6);
+        background: rgb(169, 60, 17);
     }
     #upload-images-form {
         width: 100%;
@@ -943,7 +978,7 @@
         background: none;
         padding: .3% 5%;
         color: black;
-        border: 2px solid rgb(83, 98, 37);
+        border: 2px solid rgb(210, 32, 19);
         margin-top: 2%;
         box-shadow: none;
         font-size: .9rem;
@@ -951,14 +986,16 @@
         width: 30%;
     }
     #upload-images-next-shot-btn-container button:hover {
-        background: rgb(244, 245, 238);
         transform: scale(1.1);
+        background: black;
     }
     #upload-image-previous-shot-btn {
         border-radius: 1.5rem 0 0 1.5rem;
+        color: rgba(255, 255, 255, 0.816) !important;
     }
     #upload-image-next-shot-btn {
         border-radius: 0 1.5rem 1.5rem 0;
+        color: rgba(255, 255, 255, 0.816) !important;
     }
     #upload-images-creatives-display-container {
         display: none;
@@ -994,10 +1031,11 @@
         text-align: center;
         font-weight: 600;
         font-size: 1rem;
+        color: rgb(176, 176, 176);
     }
     .upload-images-storyboard-data {
-        border: 2px solid rgb(59, 77, 32);
-        background: white;
+        border: 2px solid rgb(221, 41, 6) !important;
+        background: rgba(255, 255, 255, 0.54) !important;
         border-radius: .5rem;
         padding: 1% 2%;
         width: 100%;
@@ -1005,6 +1043,7 @@
         font-size: .9rem;
         font-weight: 500;
         margin-top: 0%;
+        box-shadow: 0px 0px 3px 3px rgba(255, 0, 0, 0.4) !important;
 
     }
     #upload-images-storyboard-camera-direction {
@@ -1031,7 +1070,7 @@
         text-align: center;
     }
     .go-back {
-        background: rgb(81, 87, 59);
+        background: rgb(118, 42, 12);
         border-radius: 1.5rem;
         border: none;
         color: white;
@@ -1741,6 +1780,13 @@
                 <div id="upload-images-storyboard-narration-dialogue" class="upload-images-storyboard-data"></div>
             </div>
             <form id="upload-images-form" class="upload-form">
+                <div id="upload-images-form-top-btn-bar">
+                    <select id="upload-images-go-to-shot">
+                        <option>Go to shot</option>
+                    </select>
+                    <button class="upload-images-form-top-btn-bar-btn">Pending shots</button>
+                    <button class="upload-images-form-top-btn-bar-btn">Delete</button>
+                </div>
                 <div id="upload-images-form-top-bar">
                     <div id="upload-images-form-top-bar-text-column-left">
                         <p>Total shots: <span id="total-shots" class="upload-images-form-top-bar-text"></span></p>
@@ -1751,7 +1797,7 @@
                         <p>Last shot: <span id="last-shot" class="upload-images-form-top-bar-text"></span></p>
                     </div>
                 </div>
-                <p class="operations-form-header">Upload images/videos</p>
+                <p class="operations-form-header" id="upload-images-header">Upload images/videos</p>
                 <div id="upload-images-scene-shot-container">
                     <p id="upload-media-scene"></p><p>-</p>
                     <p id="upload-media-shot"></p><p id="upload-images-storyboard-type" style="text-transform: uppercase"></p>
