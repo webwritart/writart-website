@@ -1781,8 +1781,11 @@
             </div>
             <form id="upload-images-form" class="upload-form">
                 <div id="upload-images-form-top-btn-bar">
-                    <select id="upload-images-go-to-shot">
+                    <select id="upload-images-go-to-shot" oninput="goToShot(this.value)">
                         <option>Go to shot</option>
+                        {% for shot in default_video_dict['shot_list'] %}
+                        <option>{{shot}}</option>
+                        {% endfor %}
                     </select>
                     <button class="upload-images-form-top-btn-bar-btn">Pending shots</button>
                     <button class="upload-images-form-top-btn-bar-btn">Delete</button>
@@ -2525,6 +2528,17 @@
             currentStoryboardShot = currentSceneShotTuple[1];
 
         // -------------------------------------- CREATIVE INITIAL LOAD -----------------------------------------------------------------
+        const goToShotSelection = document.getElementById('upload-images-go-to-shot');
+
+        goToShotSelection.replaceChildren();
+        const defaultShotSelectionOption = new Option('Go to shot', '');
+        goToShotSelection.appendChild(defaultShotSelectionOption);
+
+        for (const shot of defaultVideoDict['shot_list']) {
+            const newShotOption = new Option(shot, shot);
+            goToShotSelection.appendChild(newShotOption);
+        }
+
         if (uploadImagesFormTopBarDataTuple[0] == 0) {
             document.getElementById('upload-img').disabled = true;
             document.getElementById('upload-img').style.background = 'gray';
@@ -3407,6 +3421,66 @@
         }).catch(error => {
             console.error('Error:', error);
         });
+    }
+
+    async function goToShot(shot) {
+        const endpoint = "{{ url_for('youtube.upload_images_videos') }}";
+        const vidUuid = document.getElementById('img-upload-video-uuid').value;
+        data = {
+            shot: shot,
+            vid_uuid: vidUuid,
+            type: 'go_to_shot'
+        }
+        await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        }).then(response => response.json()).then(data => {
+            if (data.status == "success") {
+                const sketch = document.getElementById('upload-images-storyboard-sketch');
+                const cameraDirection = document.getElementById('upload-images-storyboard-camera-direction');
+                const narrationDialogue = document.getElementById('upload-images-storyboard-narration-dialogue');
+                const direction = document.getElementById('upload-images-storyboard-direction');
+                const type = document.getElementById('upload-images-storyboard-type');
+                const scene = document.getElementById('upload-media-scene');
+                const shot = document.getElementById('upload-media-shot');
+                const shotUuid = document.getElementById('img-upload-shot-uuid');
+                const creativesContainer = document.getElementById('upload-images-creatives-display-container');
+                
+                shotUuid.value = data.shot_uuid;
+                scene.textContent = data.scene;
+                shot.textContent = data.shot;
+                sketch.src = data.storyboard_img_path;
+                cameraDirection.innerHTML = data.camera_direction;
+                narrationDialogue.innerHTML = data.narration_dialogue;
+                direction.innerHTML = data.direction;
+                type.innerHTML = `&ensp;(${data.shot_type})`;
+
+                if (data.creatives_list.length == 0) {
+                    creativesContainer.style.display = 'none';
+                } else {
+                    creativesContainer.replaceChildren();
+                    for (const item of data.creatives_list) {
+                        if (item[0] == 'image') {
+                            const img = document.createElement('img');
+                            img.src = item[1];
+                            creativesContainer.appendChild(img);
+                        } else if (item[0] == 'video') {
+                            const video = document.createElement('video');
+                            video.src = item[1];
+                            video.controls = true;
+                            creativesContainer.appendChild(video);
+                        }
+                    }
+                    creativesContainer.style.display = 'flex';
+                }
+            }
+        }).catch(error => {
+            console.error('Error:', error);
+            alert(error);
+        })
     }
 // ------------------------------------------ STORYBOARD OPERATIONS ----------------------------------------------------------
     function openCreateStoryboard() {

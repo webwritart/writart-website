@@ -145,7 +145,12 @@ def home():
 
                     default_video_dict['vid_uuid_name_list'] = default_vid_uuid_name_list
 
+                    video_scene_shot_list = []
                     if current_video_exists:
+                        for scene in current_video.storyboard_scenes:
+                            for shot in scene.shots:
+                                video_scene_shot_list.append((scene.scene + '-' + shot.shot))
+                        default_video_dict['shot_list'] = video_scene_shot_list
                         default_video_dict['stages'] = [a.stage for a in current_video.stages]
                         default_video_dict['scenes'] = [a.scene for a in current_video.storyboard_scenes]
                         project_dict = current_video.to_dict()
@@ -189,6 +194,10 @@ def home():
                         #         current_creatives_upload_scene_shot_tuple = (last_scene, last_shot, last_scene_obj)
                     
                     else:
+                        for scene in current_video.storyboard_scenes:
+                            for shot in scene.shots:
+                                video_scene_shot_list.append((scene.scene + '-' + shot.shot))
+                        default_video_dict['shot_list'] = video_scene_shot_list
                         default_video_dict['stages'] = [a.stage for a in first_video.stages]
                         project_dict = first_video.to_dict()
                         try:
@@ -769,6 +778,11 @@ def home():
                     vid_dict['yt_title'] = yt_title
                     vid_dict['yt_description'] = yt_description
                     vid_dict['yt_tags'] = yt_tags
+                    vid_scene_shot_list = []
+                    for scene in video.storyboard_scenes:
+                        for shot in scene.shots:
+                            vid_scene_shot_list.append((scene.scene + '-' + shot.shot))
+                    vid_dict['shot_list'] = vid_scene_shot_list
                     # -------------------------------------- Add progress stages -------------------------------------------
                     vid_dict['stages'] = stages
                     try:
@@ -846,6 +860,38 @@ def upload_images_videos():
     youtube_img_creator = db.session.query(Role).filter_by(name='youtube_img_creator').scalar()
     youtube_seo_manager = db.session.query(Role).filter_by(name='youtube_seo_manager').scalar()
     if youtube_admin in current_user.role or youtube_img_creator in current_user.role or youtube_seo_manager in current_user.role:
+        if request.method == 'POST' and request.is_json:
+            data = request.get_json()
+            if data['type'] == "go_to_shot":
+                shot = data['shot']
+                vid_uuid = data['vid_uuid']
+                vid_obj = db.session.query(YoutubeVideo).filter_by(uuid=vid_uuid).scalar()
+                scene = shot.split('-')[0]
+                shot = shot.split('-')[1]
+                scene_obj = db.session.query(YoutubeVideoStoryboardScene).filter_by(scene=scene, youtube_video_id=vid_obj.id).scalar()
+                shot_obj = db.session.query(YoutubeVideoStoryboardShot).filter_by(shot=shot, youtube_video_storyboard_scene_id=scene_obj.id).scalar()
+                creatives = shot_obj.creatives
+                storyboard_img_path = shot_obj.storyboard_img_path
+                camera_direction = shot_obj.frame_direction
+                direction = shot_obj.creative_direction
+                dialogue_narration = shot_obj.dialogue_narration
+                shot_type = shot_obj.shot_type
+                shot_creative_list = [(a.media_type, a.media_path) for a in db.session.query(YoutubeVideoCreative).filter_by(youtube_video_shot_id=shot_obj.id).all()]
+                data = {
+                    "status":"success",
+                    "scene":scene,
+                    "shot":shot,
+                    "storyboard_img_path":storyboard_img_path,
+                    "camera_direction":camera_direction,
+                    "direction":direction,
+                    "dialogue_narration":dialogue_narration,
+                    "shot_type":shot_type,
+                    "shot_creative_list":shot_creative_list,
+                    "shot_uuid":shot_obj.uuid,
+                    "creatives_list":shot_creative_list
+                }
+                return jsonify(data)
+            
         if request.method == 'POST' and request.form.get('type') == 'upload_images_videos':
             files = request.files.getlist('files')
             shot_uuid = request.form.get('shot_uuid')
@@ -857,8 +903,6 @@ def upload_images_videos():
             channel_id = video.youtube_channel.id
             video_id = video.id
             shot_id = db.session.query(YoutubeVideoStoryboardShot).filter_by(uuid=shot_uuid).scalar().id
-
-            
 
             base_path = f"./static/files/youtube/{channel_id}/{video_id}/creatives/"
 
