@@ -661,7 +661,7 @@ def course():
             pending_count = 0
             pending = []
             course_enrolled_months = []
-            all_enrolled_months = current_user.ws_months
+            all_enrolled_months = [m for m in current_user.ws_months if m.workshop_id == ws_id]
 
             for m in course_month_list:
                 if m not in all_enrolled_months:

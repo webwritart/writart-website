@@ -891,6 +891,16 @@ def upload_images_videos():
                     "creatives_list":shot_creative_list
                 }
                 return jsonify(data)
+
+            if data['type'] == "show_pending_shots":
+                vid_uuid = data['vid_uuid']
+                vid_obj = db.session.query(YoutubeVideo).filter_by(uuid=vid_uuid).scalar()
+                pending_shot_list = []
+                for scene in vid_obj.storyboard_scenes:
+                    for shot in scene.shots:
+                        if len(shot.creatives) == 0:
+                            pending_shot_list.append((scene.scene + '-' + shot.shot))
+                return jsonify(pending_shot_list)
             
         if request.method == 'POST' and request.form.get('type') == 'upload_images_videos':
             files = request.files.getlist('files')

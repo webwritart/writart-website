@@ -3482,6 +3482,28 @@
             alert(error);
         })
     }
+    async function showPendingShots() {
+        const endpointURL = "{{ url_for('youtube.upload_images_videos') }}";
+        const vidUuid = document.getElementById('img-upload-video-uuid').value;
+        data = {
+            vid_uuid: vidUuid,
+            type: 'show_pending_shots'
+        }
+        await fetch(endpointURL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        }).then(response => response.json()).then(data => {
+            if (data.status == "success") {
+                
+            }
+        }).catch(error => {
+            console.error('Error:', error);
+            alert(error);
+        })
+    }
 // ------------------------------------------ STORYBOARD OPERATIONS ----------------------------------------------------------
     function openCreateStoryboard() {
         const currentStoryboardSceneElement = document.getElementById('create-storyboard-scene');
