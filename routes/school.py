@@ -661,7 +661,7 @@ def course():
             pending_count = 0
             pending = []
             course_enrolled_months = []
-            all_enrolled_months = [m for m in current_user.ws_months if m.workshop_id == ws_id]
+            all_enrolled_months = current_user.ws_months
 
             for m in course_month_list:
                 if m not in all_enrolled_months:
@@ -770,7 +770,7 @@ def course():
             all_datetime_list = []
             for m in course_enrolled_months:
                 base_dir = f"static/files/courses/{ws_uuid}/{m.month}/notes"
-                all_notes = db.session.query(MonthNotes).filter_by(month_id=m.month).all()
+                all_notes = db.session.query(MonthNotes).filter_by(month_id=m.id).all()
                 for a in all_notes:
                     full_file_name = a.file_name
                     file_name = a.file_name.split('$')[1]
@@ -788,7 +788,7 @@ def course():
             all_datetime_list = []
             for m in course_enrolled_months:
                 base_dir = f"static/files/courses/{ws_uuid}/{m.month}/assignments"
-                all_assignments = db.session.query(MonthAssignments).filter_by(month_id=m.month).all()
+                all_assignments = db.session.query(MonthAssignments).filter_by(month_id=m.id).all()
                 for a in all_assignments:
                     full_file_name = a.file_name
                     file_name = a.file_name.split('$')[1]
