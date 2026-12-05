@@ -1190,7 +1190,6 @@ function showAssessedVideo(category) {
 async function downloadNotes() {
     const notesList = document.getElementById('notes-list');
     const notesListValue = notesList.value;
-    alert(notesListValue);
     const fileName = notesList.options[notesList.selectedIndex].text;
     if (notesListValue != '') {
         const notesData = {
