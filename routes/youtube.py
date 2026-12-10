@@ -124,7 +124,7 @@ def home():
                                     default_vid_uuid_name_list.append((v.uuid, v.temp_title))
                     default_vid_uuid_name_list.reverse()
                     if len(default_channel.videos) > 0:
-                        first_video = default_channel.videos[0]
+                        first_video = db.session.query(YoutubeVideo).filter_by(uuid=447177197).scalar()
                         display_video = first_video
                     try:
                         first_dialogue_narration = [a.text for a in first_video.components if a.component_type == 'dialogue_&_narration'][0]
