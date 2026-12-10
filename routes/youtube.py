@@ -34,6 +34,7 @@ def home():
     current_creatives_upload_scene_shot_tuple = ()
     current_creatives_upload_scene_shot_data_tuple = ()
     upload_images_form_top_bar_data_tuple = ()
+    global current_video
 
     def get_project_dict_data(data, key, scene_no, shot_no):
         return next(
@@ -194,7 +195,6 @@ def home():
                         #         current_creatives_upload_scene_shot_tuple = (last_scene, last_shot, last_scene_obj)
                     
                     else:
-                        current_video = db.session.query(YoutubeVideo).filter_by(uuid=int(current_video_uuid)).scalar()
                         for scene in current_video.storyboard_scenes:
                             for shot in scene.shots:
                                 video_scene_shot_list.append((scene.scene + '-' + shot.shot))
