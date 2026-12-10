@@ -34,7 +34,6 @@ def home():
     current_creatives_upload_scene_shot_tuple = ()
     current_creatives_upload_scene_shot_data_tuple = ()
     upload_images_form_top_bar_data_tuple = ()
-    global current_video
 
     def get_project_dict_data(data, key, scene_no, shot_no):
         return next(
@@ -195,7 +194,7 @@ def home():
                         #         current_creatives_upload_scene_shot_tuple = (last_scene, last_shot, last_scene_obj)
                     
                     else:
-                        for scene in current_video.storyboard_scenes:
+                        for scene in first_video.storyboard_scenes:
                             for shot in scene.shots:
                                 video_scene_shot_list.append((scene.scene + '-' + shot.shot))
                         default_video_dict['shot_list'] = video_scene_shot_list
