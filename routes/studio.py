@@ -6,7 +6,7 @@ from flask_login import current_user
 from werkzeug.utils import secure_filename
 from extensions import *
 from models.member import Member, Portrait, Role
-from operations.miscellaneous import allowed_file, text_match
+from operations.miscellaneous import *
 from operations.artist_tools import add_watermark, delete_single_watermarked_image, delete_all_from_user
 from models.artist_data import ArtistData
 from pathlib import Path, PureWindowsPath
